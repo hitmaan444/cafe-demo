@@ -1,4 +1,4 @@
-# Ember Roasters Cafe
+# Shavi Coffee Roasters — concept website
 
 Concept website by BRANTSY Production, with scroll-driven motion.
 
