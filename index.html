@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ember Roasters — Concept website by BRANTSY</title>
+<title>Your Café — Concept website by BRANTSY</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=Manrope:wght@400..800&family=Anton&display=swap" rel="stylesheet">
@@ -38,7 +38,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;
  .sign{font-size:max(12px,calc(18*var(--n)));height:max(30px,calc(41*var(--n)))}}
 </style>
 <header class="nav" id="nav">
-  <a class="logo F" href="#">EMBER<br>ROASTERS</a>
+  <a class="logo F" href="#">YOUR<br>CAFÉ</a>
   <nav class="links"><a class="on" href="#">Home</a><a href="#">Process</a><a href="#bags">Products</a><a href="#">Roastery</a><a href="#">About</a></nav>
   <div class="tools">
     <svg viewBox="0 0 24 24" fill="none" stroke="#2F2219" stroke-width="1.6"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 15 6 10Z"/><path d="M10 19.5a2.2 2.2 0 0 0 4 0"/></svg>
@@ -98,7 +98,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;
   <div class="pager" id="pager"></div>
   <a class="cta" href="#">Order beans · from 32 ₾</a>
 </section>
-<div class="foot">EMBER ROASTERS · CONCEPT WEBSITE · DESIGNED BY BRANTSY PRODUCTION</div>
+<div class="foot">YOUR CAFÉ · CONCEPT WEBSITE · DESIGNED BY BRANTSY PRODUCTION</div>
 
 <script src="film.js?v=20261221b"></script>
 <script>
@@ -163,7 +163,7 @@ const TAGS=[['TIGER-STRIPE CREMA',17.7,113,226],['SINGLE ORIGIN',4,239,370],['NA
 $('tags').innerHTML=TAGS.map(t=>'<span>'+t[0]+'</span>').join('');const tagEls=[...$('tags').children];
 // bags
 const P=[['Cerrado','Cocoa / Hazelnut','#4A3427','#C9A27E','#F2E6D6','#2F2219'],['Sidamo','Peach / Jasmine','#6B4A35','#A8613A','#F2E4D2','#F6EADB'],['Antioquia','Toffee','#EDE3D3','#5C5B42','#2F2219','#EFE7DA'],['Huila','Caramel','#D9C6B2','#9A5A35','#2F2219','#F3E6D6'],['Tarrazú','Honey / Citrus','#B9946F','#4F3424','#2F2219','#F2E4D2'],['Yirgacheffe','Bergamot','#E3D3BF','#7A4B30','#2F2219','#F3E6D6']];
-$('ring').innerHTML=P.map((p,i)=>'<div class="bag" data-i="'+i+'"><div class="b" style="background:'+p[2]+'"><div class="t" style="color:'+p[4]+'">EMBER<br>ROASTERS</div><div class="lb" style="background:'+p[3]+';color:'+p[5]+'">'+p[0]+'<br>'+p[1]+'</div></div></div>').join('');
+$('ring').innerHTML=P.map((p,i)=>'<div class="bag" data-i="'+i+'"><div class="b" style="background:'+p[2]+'"><div class="t" style="color:'+p[4]+'">YOUR<br>CAFÉ</div><div class="lb" style="background:'+p[3]+';color:'+p[5]+'">'+p[0]+'<br>'+p[1]+'</div></div></div>').join('');
 $('pager').innerHTML=P.map((p,i)=>'<button aria-label="'+p[0]+'"><i></i></button>').join('');
 const bags=[...document.querySelectorAll('.bag')],dots=[...$('pager').children];let act=2;
 function layoutBags(){const n=P.length;bags.forEach((b,i)=>{let d=((i-act)%n+n)%n;if(d>n/2)d-=n;const th=d*60*Math.PI/180,x=Math.sin(th)*(innerWidth<700?42:36),z=(Math.cos(th)-1)*300,vis=smooth(clamp((Math.cos(th)+.35)/.55));
