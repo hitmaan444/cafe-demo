@@ -28,8 +28,9 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;
 .count.on{transform:scale(1)}
 /* hero */
 .hero{position:relative;display:grid;grid-template-columns:minmax(280px,1fr) minmax(360px,1.25fr) 330px;gap:20px;align-items:center;padding:0 44px;min-height:calc(100vh - 84px - 120px)}
-.word{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font-family:Anton;font-size:clamp(150px,22vw,330px);letter-spacing:.02em;line-height:1;color:var(--word);white-space:nowrap;pointer-events:none;transition:opacity .45s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.word{position:absolute;left:calc(50% - 150px);top:46%;transform:translate(-50%,-50%);font-family:Anton;font-size:clamp(140px,17vw,270px);letter-spacing:.02em;line-height:1;color:var(--word);white-space:nowrap;pointer-events:none;transition:opacity .45s,transform .7s cubic-bezier(.2,.8,.2,1)}
 .word.out{opacity:0;transform:translate(-50%,-50%) scale(.92)}
+@media (max-width:900px){.word,.word.out{left:50%}}
 .copy{position:relative;z-index:2}
 .kick{font-weight:800;font-size:12px;letter-spacing:.18em;opacity:.8}
 .name{font-size:clamp(44px,5.2vw,78px);line-height:.95;margin:12px 0 10px}
@@ -195,7 +196,7 @@ function cup(d,mini){
  <path d="M70 130h160l-22 300q-2 14-16 14H108q-14 0-16-14z" fill="url(#G${u}${mini?'m':''})"/>
  <rect x="58" y="122" width="184" height="16" rx="8" fill="rgba(255,255,255,.75)"/>`;
 }
-function picker(el){el.innerHTML=(el.id==='pick'?'<button class="arrow" data-s="-1" aria-label="Previous">←</button>':'')+D.map((d,i)=>`<button class="d" data-i="${i}" aria-label="${d.name}"><svg viewBox="0 0 300 460">${cup(d,1)}</svg><span>${d.word}</span></button>`).join('')+(el.id==='pick'?'<button class="arrow" data-s="1" aria-label="Next">→</button>':'');
+function picker(el){el.innerHTML=(el.id==='pick'?'<button class="arrow" data-s="-1" aria-label="Previous">←</button>':'')+D.map((d,i)=>`<button class="d" data-i="${i}" aria-label="${d.name}" style="background:radial-gradient(circle at 50% 40%,${d.v.bg1},${d.v.bg2})"><svg viewBox="0 0 300 460">${cup(d,1)}</svg><span>${d.word}</span></button>`).join('')+(el.id==='pick'?'<button class="arrow" data-s="1" aria-label="Next">→</button>':'');
  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s)go((S.i+ +b.dataset.s+D.length)%D.length);else go(+b.dataset.i);};}
 picker($('pick'));picker($('pickM'));
 document.querySelectorAll('.seg').forEach(el=>{const k=el.dataset.k;el.innerHTML=O[k].map((o,i)=>`<button data-i="${i}">${o[0]}${o[1]?`<small>${o[1]}</small>`:''}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;S[k]=+b.dataset.i;if(el.closest('.book'))$('book').classList.remove('ok');draw();};});
